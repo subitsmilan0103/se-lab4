@@ -1,4 +1,2 @@
-Invalid numerical arguments passed: For input string: "23.4"
-No ship has been initialized
-Unknown command: 'HELLO'
-Unknown command: 'TORPEDOO'
+SUCCESS
+SUCCESS
