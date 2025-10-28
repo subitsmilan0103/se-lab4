@@ -3,6 +3,7 @@ package hu.bme.mit.spaceship;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -13,12 +14,14 @@ import java.util.function.BiFunction;
  */
 public class CommandLineInterface {
 
-    private static Map<String, Handler> handlers = Map.of(
-        "HELP", CommandLineInterface::handleHelp,
-        "GT4500", CommandLineInterface::handleGT4500,
-        "TORPEDO", CommandLineInterface::handleTorpedo,
-        "EXIT", CommandLineInterface::handleExit
-    );
+    private static final Map<String, Handler> handlers = new LinkedHashMap<>();
+
+    static {
+        handlers.put("TORPEDO", CommandLineInterface::handleTorpedo);
+        handlers.put("EXIT", CommandLineInterface::handleExit);
+        handlers.put("HELP", CommandLineInterface::handleHelp);
+        handlers.put("GT4500", CommandLineInterface::handleGT4500);
+    }
 
     public static void main(String[] args) {
         run(System.in, System.out, new OptionalOutput(System.err));
